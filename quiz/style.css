@@ -1,0 +1,286 @@
+#timer {
+    position: absolute;
+    top: 18px;
+    left: 32px;
+    font-size: 22px;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #007bff 60%, #00c6ff 100%);
+    padding: 7px 22px;
+    border-radius: 30px;
+    box-shadow: 0 2px 12px rgba(0,123,255,0.15);
+    letter-spacing: 2px;
+    display: none;
+    z-index: 1000;
+    border: none;
+    transition: background 0.3s, color 0.3s;
+}
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(120deg, #f0f4f8 0%, #e9f0ff 100%);
+}
+.quiz-container {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+    padding: 32px 28px 28px 28px;
+    margin-top: 32px;
+}
+.question {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+.question-image {
+    max-width: 100%;
+    max-height: 200px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+.options {
+    display: grid;
+    gap: 10px;
+}
+.options.portrait {
+    grid-template-columns: 1fr;
+}
+.options.landscape {
+    grid-template-columns: 1fr 1fr;
+}
+.option.dont-know.landscape {
+    grid-column: 1 / span 2;
+}
+.option {
+    border-radius: 12px;
+    font-size: 18px;
+    padding: 18px;
+    background: #f7faff;
+    border: 2px solid #e3eafc;
+    transition: background 0.2s, border 0.2s;
+    cursor: pointer;
+    color: #000;
+    text-align: center;
+}
+.option:hover {
+    background: #e3eafc;
+}
+.option.selected {
+    background: linear-gradient(90deg, #007bff 60%, #0056b3 100%);
+    border-color: #0056b3;
+    color: #fff;
+}
+.option.correct {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+.option.incorrect {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.option.dont-know {
+    background-color: #f8f9fa;
+    border: 2px solid #dee2e6;
+}
+.option.dont-know.selected {
+    background-color: #28a745;
+    border-color: #1e7e34;
+    color: white;
+}
+.score {
+    font-size: 18px;
+    margin-top: 20px;
+    text-align: right;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    margin: 20px 0;
+}
+.password-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+.password-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.password-input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #dee2e6;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.password-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.password-button:hover {
+    background-color: #0056b3;
+}
+.error-message {
+    color: #dc3545;
+    margin-top: 10px;
+    display: none;
+}
+.quiz-content {
+    display: none;
+}
+.chart-container {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+}
+.next-button {
+    border-radius: 12px;
+    font-size: 18px;
+    padding: 18px;
+    font-weight: 500;
+    background: #f7faff;
+    border: 2px solid #e3eafc;
+    color: #007bff;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s;
+    width: 100%;
+    text-align: center;
+}
+.next-button:hover {
+    background: #e3eafc;
+    border-color: #007bff;
+}
+.next-button:disabled {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+}
+.submit-answer, .password-button {
+    border-radius: 25px;
+    font-size: 17px;
+    padding: 12px 0;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+    transition: background 0.2s, color 0.2s;
+}
+.submit-answer:hover, .password-button:hover {
+    background: #0056b3;
+    color: #fff;
+}
+.progress-container {
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+.progress-bar {
+    height: 22px;
+    font-size: 14px;
+    background: linear-gradient(90deg, #4CAF50 60%, #8BC34A 100%);
+    box-shadow: 0 1px 6px rgba(76,175,80,0.10);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+.traffic-light {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+.lamp {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #333;
+    background-color: #ccc;
+    transition: background-color 0.3s ease;
+}
+.lamp.lit {
+    background-color: #dc3545;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+.traffic-light-container {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+    margin: 20px 0;
+}
+.traffic-light-label {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+.quiz-setup {
+    display: block;
+}
+.main-menu {
+    position: relative;
+    text-align: center;
+    padding: 40px 20px;
+}
+.settings-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+.settings-button:hover {
+    background-color: #5a6268;
+}
+.settings-icon {
+    font-size: 16px;
+}
+.start-menu {
+    margin-top: 60px;
+}
+.start-quiz-button {
+    padding: 20px 40px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: background-color 0.3s ease;
+}
+.start-quiz-button:hover {
+    background-color: #218838;
+}
+.settings-frame {
+    width: 100%;
+}

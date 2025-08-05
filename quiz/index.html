@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>4択クイズ</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+  <!-- ログイン画面 -->
+  <div id="loginScreen" class="screen" style="display: none;">
+    <h1>ニックネームでログイン</h1>
+    <input type="text" id="nicknameInput" placeholder="ニックネームを入力">
+    <button id="loginButton" onclick="handleLogin()">ログイン</button>
+  </div>
+
+  <div class="quiz-container">
+
+    <!-- クイズ設定と開始 -->
+    <div id="setupScreen" class="screen" style="display: none;">
+      <!-- ここに教科と学年の設定を入れる -->
+      <div class="file-selector">
+        <label>問題ファイル:</label>
+        <select id="fileSelect">
+          <option value="CSV/ENG_J1_fix.csv">中1英語</option>
+          <option value="CSV/ENG_J2_fix.csv">中2英語</option>
+          <option value="CSV/ENG_J3_fix.csv">中3英語</option>
+          <option value="CSV/MAT_J3.csv">中3数学</option>
+          <option value="CSV/JHI.csv">中3日本史</option>
+        </select>
+      </div>
+      <div class="start-menu">
+        <h1>問題</h1>
+        <p>3回間違えたら終了</p>
+        <button class="start-quiz-button" id="startQuizBtn">問題を開始</button>
+        <button class="data-button" id="dataButton">記録</button>
+        <p class="loading" id="loading" style="display: none;">読み込み中…
+        <p>
+      </div>
+    </div>
+
+    <!-- クイズ中 -->
+    <div id="quizScreen" class="screen" style="display: none;">
+      <!-- タイマー表示 -->
+      <div id="timer">00:00</div>
+      <!-- 信号ランプ -->
+      <div class="traffic-light-container">
+        <div class="traffic-light">
+          <div id="lamp1" class="lamp"></div>
+          <div id="lamp2" class="lamp"></div>
+          <div id="lamp3" class="lamp"></div>
+        </div>
+      </div>
+      <!-- 設問 -->
+      <div id="question" class="question"></div>
+      <img id="questionImg" class="question-image" style="display: none;" />
+      <!-- 進捗バー -->
+      <div class="progress-container">
+        <div id="progressBar" class="progress-bar">0%</div>
+      </div>
+      <!-- 選択肢 -->
+      <div id="options" class="options"></div>
+      <button id="nextButton" class="next-button" onclick="QuizManager.nextQuestion()"
+        style="display: none;">次へ</button>
+    </div>
+
+    <!-- スコア表示 -->
+    <div id="resultScreen" class="screen" style="display: none;">
+      <h1><span id="scoreNum">0</span>問正解！<h1>
+          <button id="retryButton" class="retry-button">リトライ</button>
+          <button id="returnButton" class="return-button">タイトルへ</button>
+    </div>
+
+    <!-- 統計データ表示 -->
+    <div id="dataScreen" class="screen" style="display: none;">
+      <h1>📘 統計ページ</h1>
+      <p>ニックネーム：<strong id="nicknameDisplay">読み込み中...</strong></p>
+
+      <div class="chart-container">
+        <canvas id="radarChart"></canvas>
+      </div>
+
+      <div id="subjectMistakeList"></div>
+      <button id="returnButtonFromData" class="return-button">タイトルへ</button>
+    </div>
+  </div>
+  <script src="JS/script.js"></script>
+</body>
+
+</html>
