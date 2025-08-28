@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Study's GRIT</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ログイン画面 -->
+    <p id="firstLoading" style="font-size: 2.5rem;">読み込み中・・・</p>
+    <section id="loginScreen" class="screen hidden">
+      <div class="card">
+        <h1 class="title">🔑 ログイン</h1>
+        <p>ニックネームを入力してください。</p>
+        <input type="text" id="nicknameInput" class="input" placeholder="ニックネーム">
+        <div class="button-area">
+          <button id="loginBtn" class="button">ログイン</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- タイトル画面 -->
+    <section id="titleScreen" class="screen hidden">
+      <div class="card">
+        <h1 class="title">🎓 Study's GRIT</h1>
+        <div id="selectSubject" class="select-subject">
+          <button value="CSV/MAT_J3.csv" style="background-color: rgb(120, 167, 255);">
+            <img class="medal" src="SystemImage/medal_bronze.png" style="opacity: 1;">
+            <img class="medal" src="SystemImage/medal_silver.png" style="opacity: 1;">
+            <img class="medal" src="SystemImage/medal_gold.png" style="opacity: 1;">
+            <img class="icon" src="SystemImage/icon_math.png" />数学</button>
+          <button value="CSV/ENG_J1_fix.csv" style="background-color: rgb(255, 120, 120);">
+            <img class="medal" src="SystemImage/medal_bronze.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_silver.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_gold.png" style="opacity: 0;">
+            <img class="icon" src="SystemImage/icon_japanese.png" />国語</button>
+          <button value="CSV/ENG_J1_fix.csv" style="background-color: rgb(143, 255, 120);">
+            <img class="medal" src="SystemImage/medal_bronze.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_silver.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_gold.png" style="opacity: 0;">
+            <img class="icon" src="SystemImage/icon_science.png" />理科</button>
+          <button value="CSV/JHI.csv" style="background-color: rgb(255, 170, 120);">
+            <img class="medal" src="SystemImage/medal_bronze.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_silver.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_gold.png" style="opacity: 0;">
+            <img class="icon" src="SystemImage/icon_social.png" />社会</button>
+          <button value="CSV/ENG_J1_fix.csv" style="background-color: rgb(255, 120, 244);">
+            <img class="medal" src="SystemImage/medal_bronze.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_silver.png" style="opacity: 0;">
+            <img class="medal" src="SystemImage/medal_gold.png" style="opacity: 0;">
+            <img class="icon" src="SystemImage/icon_english.png" />英語</button>
+        </div>
+        <button id="goDataBtn" class="button">📊 統計を見る</button>
+      </div>
+    </section>
+
+    <!-- クイズ開始・設定画面 -->
+    <section id="settingScreen" class="screen hidden">
+      <div class="card">
+        <h2 id="subjectTitle" class="title" style="float:left">🎓 Study's GRIT</h2>
+        <div class="button-area" style="text-align: right;">
+          <button id="returnButtonFromSetting" class="button return-button">タイトルへ</button>
+        </div>
+        <div id="selectLevel" class="select-subject">
+          <button value="10" style="background-color: rgb(226, 174, 132);">
+            初級　<p>１０問でクリア</p></button>
+          <button value="20" style="background-color: rgb(188, 207, 224);">
+            中級　<p>２０問でクリア</p></button>
+          <button value="30" style="background-color: rgb(245, 248, 77);">
+            上級　<p>３０問でクリア</p></button>
+        </div>
+      </div>
+      <p class="loading" id="loading" style="display: none;">読み込み中…</p>
+    </section>
+
+    <!-- クイズ中の画面 -->
+    <section id="quizScreen" class="screen hidden">
+      <div class="card">
+        <!-- タイマー表示 -->
+        <div id="timer">00:00</div>
+        <!-- 信号ランプ -->
+        <div class="traffic-light-container">
+          <div class="traffic-light">
+            <div id="lamp1" class="lamp"></div>
+            <div id="lamp2" class="lamp"></div>
+            <div id="lamp3" class="lamp"></div>
+          </div>
+        </div>
+        <!-- 設問 -->
+        <div id="question" class="question"></div>
+        <img id="questionImg" class="question-image" style="display: none;" />
+        <!-- 進捗バー -->
+        <div class="progress-container">
+          <div id="progressBar" class="progress-bar">0%</div>
+        </div>
+        <!-- 選択肢 -->
+        <div id="options" class="options">
+          <!-- ここに選択肢が入る -->
+        </div>
+        <button id="nextButton" class="next-button" onclick="QuizManager.nextQuestion()"
+          style="display: none;">次へ</button>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="resultScreen" class="screen hidden">
+      <div class="card">
+        <h2 class="title">✅ 結果</h2>
+        <div id="resultSummary">結果がここに表示されます</div>
+        <button id="retryQuizBtn" class="button">もう一度挑戦</button>
+        <button id="returnButtonFromResult" class="button return-button">タイトルへ</button>
+      </div>
+    </section>
+
+    <!-- 統計画面 -->
+    <section id="dataScreen" class="screen hidden">
+      <div class="card">
+        <h2 class="title" style="float:left">📊 統計</h2>
+        <div class="button-area" style="text-align: right;">
+          <button id="returnButtonFromData" class="button return-button">タイトルへ</button>
+        </div>
+        <p>ニックネーム：<strong id="nicknameDisplay">読み込み中...</strong></p>
+        <div class="chart-container">
+          <canvas id="radarChart"></canvas>
+        </div>
+        <div id="subjectMistakeList" class="mistake-list">
+          <!-- 教科ごとの「よく間違える問題」一覧がここに入る -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="JS/script.js"></script>
+</body>
+
+</html>
