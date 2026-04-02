@@ -1,0 +1,329 @@
+/* ===============================
+   基本レイアウト
+   =============================== */
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.icon {
+    height: 1.4em;
+    float: left;
+}
+
+.medal {
+    width: 1em;
+    float: left;
+}
+
+/* ===============================
+   画面切り替え
+   =============================== */
+.screen {
+  display: none;
+}
+.screen:not(.hidden) {
+  display: block;
+}
+
+/* ===============================
+   カードデザイン
+   =============================== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* タイトル見出し */
+.title {
+  font-size: 1.6em;
+  margin-bottom: 20px;
+  border-left: 5px solid #4a90e2;
+  padding-left: 10px;
+  text-align: left;
+}
+
+/* ===============================
+   ボタンスタイル
+   =============================== */
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 6px;
+  background: #4a90e2;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.button:hover {
+  background: #357ab8;
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: translateY(0);
+}
+
+/* 戻るボタンはグレー系 */
+.return-button {
+  background: #888;
+}
+.return-button:hover {
+  background: #666;
+}
+
+/* ボタンを中央にまとめる */
+.button-area {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* 入力フォーム */
+.input {
+  width: 80%;
+  padding: 10px;
+  margin: 12px 0;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 4px rgba(74,144,226,0.4);
+}
+
+/* ===============================
+   教科・難易度選択部分
+   =============================== */
+.select-subject {
+  font-size: 1.4em;
+  display: grid;
+  gap: 16px;
+  container-type: inline-size;
+  margin: 20px 0px;
+  padding: 1em 0px;
+  text-align: center;
+}
+.select-subject button {
+  width: min(300px, 100%);
+  padding: 12px;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: auto;
+}
+.select-subject button:hover {
+  transform: translateY(-2px);
+}
+.select-subject .icon {
+    margin: auto 0.7em;
+}
+
+#selectLevel button{
+    padding: 0 5%;
+    font-size: 1.2em;
+}
+#selectLevel p{
+    font-size: 0.7em;
+}
+
+/* ===============================
+   クイズ部分
+   =============================== */
+.options {
+    display: grid;
+    gap: 10px;
+}
+.options.portrait {
+    grid-template-columns: 1fr;
+}
+.options.landscape {
+    grid-template-columns: 1fr 1fr;
+}
+.option.dont-know.landscape {
+    grid-column: 1 / span 2;
+}
+.option {
+    border-radius: 12px;
+    font-size: 18px;
+    padding: 18px;
+    background: #f7faff;
+    border: 2px solid #e3eafc;
+    transition: background 0.2s, border 0.2s;
+    cursor: pointer;
+    color: #000;
+    text-align: center;
+}
+.option:hover {
+    background: #e3eafc;
+}
+.option.selected {
+    background: linear-gradient(90deg, #007bff 60%, #0056b3 100%);
+    border-color: #0056b3;
+    color: #fff;
+}
+.option.correct {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+.option.incorrect {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.option.dont-know {
+    background-color: #f8f9fa;
+    border: 2px solid #dee2e6;
+}
+.option.dont-know.selected {
+    background-color: #28a745;
+    border-color: #1e7e34;
+    color: white;
+}
+.next-button {
+    border-radius: 12px;
+    font-size: 18px;
+    padding: 18px;
+    font-weight: 500;
+    background: #f7faff;
+    border: 2px solid #e3eafc;
+    color: #007bff;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s;
+    width: 100%;
+    text-align: center;
+}
+.next-button:hover {
+    background: #e3eafc;
+    border-color: #007bff;
+}
+.next-button:disabled {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+}
+.submit-answer, .password-button {
+    border-radius: 25px;
+    font-size: 17px;
+    padding: 12px 0;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+    transition: background 0.2s, color 0.2s;
+}
+.submit-answer:hover, .password-button:hover {
+    background: #0056b3;
+    color: #fff;
+}
+.progress-container {
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+.progress-bar {
+    height: 22px;
+    font-size: 14px;
+    background: linear-gradient(90deg, #4CAF50 60%, #8BC34A 100%);
+    box-shadow: 0 1px 6px rgba(76,175,80,0.10);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+.traffic-light {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+.lamp {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #333;
+    background-color: #ccc;
+    transition: background-color 0.3s ease;
+}
+.lamp.lit {
+    background-color: #dc3545;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+.traffic-light-container {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+    margin: 20px 0;
+}
+.traffic-light-label {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ===============================
+   統計画面
+   =============================== */
+.chart-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.mistake-list {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.subject-section {
+  margin-bottom: 15px;
+}
+
+.subject-section h3 {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+  color: #4a90e2;
+}
+
+.subject-section ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* ===============================
+   レスポンシブ
+   =============================== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .title {
+    font-size: 1.3em;
+  }
+  .button {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
